@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>5 Phases of Engaging with AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Inter", Arial, sans-serif;
+      background: linear-gradient(135deg, #d7c7ff 0%, #cfe8ff 45%, #f4d5e8 100%);
+      color: #111;
+    }
+
+    .wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .header {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 20;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 18px 22px;
+      max-width: 420px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* FIXED HOVER ANIMATION */
+    .phase {
+      cursor: pointer;
+    }
+
+    .phase circle.main,
+    .phase circle.glow {
+      transition: transform 0.25s ease;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .phase:hover circle.main,
+    .phase:hover circle.glow {
+      transform: scale(1.08);
+    }
+
+    .phase circle.main {
+      fill: #7a1ea1;
+      stroke: white;
+      stroke-width: 5;
+    }
+
+    .phase circle.glow {
+      fill: rgba(122,30,161,0.18);
+    }
+
+    .label {
+      font-size: 24px;
+      font-weight: 800;
+      fill: #111;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+    }
+
+    .sub-label {
+      font-size: 14px;
+      fill: #444;
+      pointer-events: none;
+    }
+
+    .info-panel {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 360px;
+      min-height: 320px;
+      background: rgba(255,255,255,0.94);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+      z-index: 10;
+      transition: all 0.25s ease;
+    }
+
+    .info-panel h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 2rem;
+      color: #7a1ea1;
+    }
+
+    .info-panel p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    .info-panel ul {
+      margin-top: 16px;
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .info-panel li {
+      margin-bottom: 6px;
+    }
+
+    .tip {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f3f0ff;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .footer-note {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      font-size: 0.9rem;
+      color: #444;
+      background: rgba(255,255,255,0.7);
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 1000px) {
+
+      body {
+        overflow: auto;
+      }
+
+      .wrapper {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .header {
+        position: relative;
+        margin: 16px;
+        max-width: calc(100% - 32px);
+      }
+
+      .info-panel {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: calc(100% - 32px);
+        margin: 16px;
+      }
+
+      svg {
+        height: 700px;
+      }
+
+      .label {
+        font-size: 20px;
+      }
+
+      .footer-note {
+        position: relative;
+        margin: 0 16px 20px;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="header">
+    <h1>5 Phases of Engaging with AI</h1>
+    <p>
+      Students move from exploring ideas with AI toward producing independent,
+      defensible academic work. Click each phase to explore the process.
+    </p>
+  </div>
+
+  <svg viewBox="0 0 1400 900">
+
+    <defs>
+      <linearGradient id="spiralGradient">
+        <stop offset="0%" stop-color="#25d0c8"/>
+        <stop offset="55%" stop-color="#7a1ea1"/>
+        <stop offset="100%" stop-color="#ff224f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Main Spiral -->
+    <path
+      d="
+      M 710 450
+      C 780 400, 820 470, 780 540
+      C 700 670, 480 630, 450 450
+      C 400 180, 670 120, 950 250
+      C 1180 360, 1260 620, 1320 760"
+      fill="none"
+      stroke="url(#spiralGradient)"
+      stroke-width="22"
+      stroke-linecap="round"
+    />
+
+    <!-- PHASE 1 -->
+    <g class="phase" onclick="showPhase(1)">
+      <circle class="glow" cx="710" cy="450" r="48"/>
+      <circle class="main" cx="710" cy="450" r="20"/>
+      <text class="label" x="835" y="430">1. OPENING</text>
+      <text class="sub-label" x="835" y="458">Explore ideas and questions</text>
+    </g>
+
+    <!-- PHASE 2 -->
+    <g class="phase" onclick="showPhase(2)">
+      <circle class="glow" cx="825" cy="570" r="52"/>
+      <circle class="main" cx="825" cy="570" r="20"/>
+      <text class="label" x="950" y="555">2. EVALUATING</text>
+      <text class="sub-label" x="950" y="583">Check credibility and accuracy</text>
+    </g>
+
+    <!-- PHASE 3 -->
+    <g class="phase" onclick="showPhase(3)">
+      <circle class="glow" cx="585" cy="680" r="56"/>
+      <circle class="main" cx="585" cy="680" r="20"/>
+      <text class="label" x="130" y="700">3. DIALOGUING</text>
+      <text class="sub-label" x="130" y="728">Challenge and test ideas</text>
+    </g>
+
+    <!-- PHASE 4 -->
+    <g class="phase" onclick="showPhase(4)">
+      <circle class="glow" cx="430" cy="460" r="62"/>
+      <circle class="main" cx="430" cy="460" r="20"/>
+      <text class="label" x="40" y="450">4. REWORKING</text>
+      <text class="sub-label" x="40" y="478">Shape ideas into your own voice</text>
+    </g>
+
+    <!-- PHASE 5 -->
+    <g class="phase" onclick="showPhase(5)">
+      <circle class="glow" cx="840" cy="250" r="68"/>
+      <circle class="main" cx="840" cy="250" r="20"/>
+      <text class="label" x="170" y="140">5. ORIGINATING</text>
+      <text class="sub-label" x="170" y="168">Produce independent academic work</text>
+    </g>
+
+  </svg>
+
+  <!-- SIDE PANEL -->
+  <div class="info-panel" id="panel">
+
+    <h2 id="phaseTitle">1. Opening</h2>
+
+    <p id="phaseText">
+      AI can help students begin exploring a topic by generating questions,
+      perspectives, and possible directions for enquiry.
+    </p>
+
+    <ul id="phaseList">
+      <li>Clarify difficult concepts</li>
+      <li>Brainstorm research questions</li>
+      <li>Explore multiple viewpoints</li>
+      <li>Identify areas for further investigation</li>
+    </ul>
+
+    <div class="tip" id="phaseTip">
+      Think of AI as a conversation starter, not a finished answer.
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    Final goal: independent thinking, defensible arguments, and genuine academic ownership.
+  </div>
+
+</div>
+
+<script>
+
+const phases = {
+
+  1: {
+    title: "1. Opening",
+    text: "Students use AI to begin exploring a topic, generate questions, and uncover different perspectives.",
+    bullets: [
+      "Clarify difficult concepts",
+      "Brainstorm research questions",
+      "Explore multiple viewpoints",
+      "Identify new directions for enquiry"
+    ],
+    tip: "Use AI to expand curiosity, not replace thinking."
+  },
+
+  2: {
+    title: "2. Evaluating",
+    text: "Students critically examine AI responses for accuracy, reliability, bias, and missing perspectives.",
+    bullets: [
+      "Fact-check information",
+      "Compare with academic sources",
+      "Identify assumptions or bias",
+      "Evaluate quality of evidence"
+    ],
+    tip: "AI outputs can sound confident while being completely wrong."
+  },
+
+  3: {
+    title: "3. Dialoguing",
+    text: "Students challenge ideas, test counterarguments, and begin developing their own academic position.",
+    bullets: [
+      "Explore contradictions",
+      "Test counterarguments",
+      "Refine claims and reasoning",
+      "Prepare for academic critique"
+    ],
+    tip: "Strong arguments survive questioning."
+  },
+
+  4: {
+    title: "4. Reworking",
+    text: "Students reshape and rewrite ideas into coherent academic work using their own voice and judgement.",
+    bullets: [
+      "Restructure arguments",
+      "Synthesise evidence",
+      "Rewrite in your own words",
+      "Strengthen clarity and precision"
+    ],
+    tip: "Editing is where ownership begins to emerge."
+  },
+
+  5: {
+    title: "5. Originating",
+    text: "Students produce independent, defensible work that they can explain, justify, and defend.",
+    bullets: [
+      "Defend your argument confidently",
+      "Justify decisions and methods",
+      "Respond thoughtfully to critique",
+      "Demonstrate academic ownership"
+    ],
+    tip: "The final goal is intellectually accountable work."
+  }
+
+};
+
+function showPhase(num) {
+
+  document.getElementById("phaseTitle").innerText = phases[num].title;
+  document.getElementById("phaseText").innerText = phases[num].text;
+
+  const list = document.getElementById("phaseList");
+  list.innerHTML = "";
+
+  phases[num].bullets.forEach(item => {
+    const li = document.createElement("li");
+    li.innerText = item;
+    list.appendChild(li);
+  });
+
+  document.getElementById("phaseTip").innerText = phases[num].tip;
+}
+
+</script>
+
+</body>
+</html>
